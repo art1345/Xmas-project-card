@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas — Shareable Greeting Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+</head>
+<body data-theme="midnight" data-font="script">
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Clickable Envelope Cover (shown for shared ?card=<id> links until opened) -->
+  <div id="envelope-overlay" class="envelope-overlay hidden" role="dialog" aria-modal="true" aria-label="Sealed Christmas card envelope">
+    <button id="open-envelope-btn" class="envelope-card" type="button">
+      <span class="envelope-flap" aria-hidden="true"></span>
+      <span class="envelope-seal" aria-hidden="true">❄</span>
+      <span class="envelope-kicker">A Holiday Card For</span>
+      <strong id="envelope-to" class="envelope-to">Someone Special</strong>
+      <span id="envelope-from" class="envelope-from">From Adrian</span>
+      <span class="envelope-cta">Tap to Open &amp; Play Song</span>
+    </button>
+  </div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="star" aria-hidden="true">✦</span>
+        <span>Holiday Card Studio</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="create-own-btn" class="btn btn-gold hidden" type="button">
+          Create Your Own Card
+        </button>
+        <button id="toggle-music-btn" class="btn" type="button">
+          Mute Song
+        </button>
+        <button id="toggle-editor-btn" class="btn" type="button">
+          Preview Mode
+        </button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner hidden" role="status"></div>
+
+    <main id="workspace" class="workspace">
+      <section class="card-stage" aria-label="Greeting card preview">
+        <article id="greeting-card" class="card">
+          <div>
+            <div class="card-ornament">✦ ❄ ✦</div>
+            <div id="card-to" class="card-to">To Someone Special</div>
+            <h1 id="card-headline" class="card-headline">Merry Christmas</h1>
+            <p id="card-message" class="card-message">
+              Wishing you warm lights, peaceful nights, and a joyful new year ahead.
+            </p>
+          </div>
+
+          <div>
+            <div id="card-from" class="card-from">With love, Adrian</div>
+            <div id="card-song-label" class="card-song-label">
+              Song: Jingle Bells (Music Box)
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <aside id="editor-panel" class="editor-panel" aria-label="Card editor">
+        <h2>Customize Your Card</h2>
+
+        <div class="field">
+          <label for="input-to">To</label>
+          <input id="input-to" type="text" maxlength="60" placeholder="Recipient name" />
+        </div>
+
+        <div class="field">
+          <label for="input-headline">Headline</label>
+          <input id="input-headline" type="text" maxlength="80" placeholder="Merry Christmas" />
+        </div>
+
+        <div class="field">
+          <label for="input-message">Message</label>
+          <textarea id="input-message" rows="4" maxlength="400" placeholder="Write your holiday note..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="input-from">From</label>
+          <input id="input-from" type="text" maxlength="60" placeholder="Your name" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="select-theme">Theme</label>
+            <select id="select-theme">
+              <option value="midnight">Midnight Gold</option>
+              <option value="cranberry">Cranberry Velvet</option>
+              <option value="evergreen">Evergreen Pine</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="select-font">Heading Font</label>
+            <select id="select-font">
+              <option value="script">Script</option>
+              <option value="serif">Classic Serif</option>
+              <option value="modern">Modern Sans</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="select-song">Available Holiday Songs</label>
+          <select id="select-song"></select>
+        </div>
+
+        <div class="editor-actions">
+          <button id="save-share-btn" class="btn btn-gold" type="button">
+            Save &amp; Copy Share Link
+          </button>
+        </div>
+
+        <div id="share-box" class="share-box hidden">
+          <label for="share-link-input">Shareable Link</label>
+          <div class="share-row">
+            <input id="share-link-input" type="text" readonly />
+            <button id="copy-link-btn" class="btn" type="button">Copy</button>
+          </div>
+
+          <div class="qr-panel">
+            <div class="qr-header">
+              <span>Scan to Open Card</span>
+              <button id="download-qr-btn" class="btn btn-sm" type="button">
+                Download PNG
+              </button>
+            </div>
+            <div id="qr-container" class="qr-container" aria-label="QR code for shareable card link"></div>
+            <p id="qr-fallback" class="qr-fallback hidden">
+              QR library unavailable offline. Copy the link above to share.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

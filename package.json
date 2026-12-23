@@ -1,0 +1,10 @@
+{
+  "name": "holiday-card-studio",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "firebase": "^13.5.1"
+  }
+}
